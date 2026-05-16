@@ -1,0 +1,27 @@
+# Đường dẫn dữ liệu
+paths:
+  raw_data_path: "data/raw/CIC-ToN-IoT-V2.parquet"
+  
+# PCA - Giảm chiều
+pca:
+  n_components: 10          # Số thành phần PCA (= số qubits)
+
+# Quantum Model
+model:
+  n_qubits: 10              # Số qubits
+  n_layers: 4               # Số tầng StronglyEntanglingLayers
+  mode: "binary"            # "binary" hoặc "multi"
+  n_classes: 10             # Số lớp (chỉ dùng khi mode="multi")
+
+# Huấn luyện
+training:
+  n_epochs: 20              # Số epochs
+  batch_size: 64            # Kích thước batch
+  lr: 0.001                 # Learning rate (Adam optimizer)
+  test_size: 0.2            # Tỉ lệ test split
+  val_size: 0.1             # Tỉ lệ validation split
+
+# Pipeline control
+pipeline:
+  skip_preprocess: false    # Bỏ qua bước tiền xử lý
+  skip_pca: false           # Bỏ qua bước PCA
